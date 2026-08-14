@@ -1,0 +1,48 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}University Hub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'academic/style.css' %}">
+    
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <h1>University Hub Portal</h1>
+            <p>Central hub for students, courses, and registrations</p>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'course_list' %}">Courses</a>
+            <a href="{% url 'student_create' %}">Register Student</a>
+            <a href="/admin/">Admin</a>
+
+            {% if user.is_authenticated %}
+                <span>Welcome, {{ user.username }}!</span>
+                <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit">Logout</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}">Sign Up</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <hr>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>@ 2026 University Hub Systems</p>
+    </footer>
+</body>
+</html>

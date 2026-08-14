@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Profile{% endblock %}
+
+{% block content %}
+<h2>{{ student.first_name }} {{ student.last_name }}</h2>
+<p><strong>Email:</strong> {{ student.email }}</p>
+<p><strong>Enrollment Date:</strong> {{ student.enrollment_date }}</p>
+
+{% if student.courses.exists %}
+    <h3>Enrolled Courses</h3>
+    <ul>
+        {% for course in student.courses.all %}
+            <li>{{ course.name }} ({{ course.code }})</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No courses enrolled yet.</p>
+{% endif %}
+{% endblock %}
